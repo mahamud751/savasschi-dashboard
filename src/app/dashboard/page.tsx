@@ -12,6 +12,9 @@ import {
   Card,
   Divider,
   Tag,
+  Input,
+  Badge,
+  Avatar,
 } from "antd";
 import {
   AppstoreOutlined,
@@ -27,9 +30,15 @@ import {
   LineChartOutlined,
   ClockCircleOutlined,
   CheckSquareOutlined,
+  AudioOutlined,
+  SearchOutlined,
+  CalendarOutlined,
+  MessageOutlined,
+  BellOutlined,
+  RightOutlined,
 } from "@ant-design/icons";
 
-const { Sider, Content } = Layout;
+const { Header, Sider, Content } = Layout;
 const { Title, Text } = Typography;
 
 const getItem = (
@@ -72,13 +81,13 @@ const StatCard: React.FC<{
   const isUp = trend === "up";
   const isDown = trend === "down";
   const percentColor = isUp
-    ? "text-green-500"
+    ? "!text-green-500"
     : isDown
-    ? "text-red-500"
-    : "text-gray-500";
+    ? "!text-red-500"
+    : "!text-gray-500";
 
   return (
-    <Card className="shadow-lg rounded-xl h-full border-b-4 border-b-transparent hover:border-b-purple-500 transition-all">
+    <Card className="shadow-lg rounded-xl h-full border-b-4 border-b-transparent hover:!border-b-purple-500 transition-all">
       <div className="flex justify-between items-start mb-2">
         <Text type="secondary" className="!text-sm">
           {title}
@@ -204,9 +213,57 @@ export default function DashboardLayout() {
       </ConfigProvider>
 
       <Layout className="site-layout">
-        <div className="h-20 bg-gray-100 px-6 pt-4"></div>
+        <Header className="!bg-white h-20 flex items-center justify-between px-8 border-b border-gray-100 shadow-sm!bg-white h-20 flex items-center justify-between px-4 md:px-8 border-b border-gray-100 shadow-sm shrink-0">
+          <div className="flex items-center gap-2 md:gap-4 flex-1 max-w-xs lg:w-1/3">
+            <Input
+              placeholder="Search..."
+              prefix={
+                <AudioOutlined className="text-gray-400 hidden sm:inline" />
+              }
+              className="!rounded-lg !bg-white !h-10"
+              suffix={
+                <div className="bg-[#5a1e8a] p-2 rounded-md -mr-2 cursor-pointer flex items-center justify-center">
+                  <SearchOutlined className="text-white" />
+                </div>
+              }
+            />
+          </div>
 
-        <Content className="m-6 -mt-4 overflow-y-auto">
+          <div className="flex items-center gap-3 md:gap-6 ml-4">
+            <div className="hidden lg:flex items-center border border-purple-100 rounded-lg px-3 py-1.5 h-10">
+              <CalendarOutlined className="text-purple-600 mr-2" />
+              <Text className="text-gray-600 text-sm">01.08.2025</Text>
+            </div>
+
+            <div className="flex items-center gap-4 text-gray-400 text-lg">
+              <Badge dot color="red">
+                <MessageOutlined className="cursor-pointer hover:text-purple-600 transition-colors" />
+              </Badge>
+              <Badge count={1} size="small">
+                <BellOutlined className="cursor-pointer hover:text-purple-600 transition-colors" />
+              </Badge>
+            </div>
+
+            <div className="flex items-center gap-2 pl-3 border-l border-gray-100">
+              <Avatar
+                size={45}
+                src="https://xsgames.co/randomusers/assets/avatars/female/12.jpg"
+                className="border border-purple-100"
+              />
+              <div className="hidden sm:flex flex-col">
+                <Text strong className="text-xs leading-none">
+                  Defne Unal
+                </Text>
+                <Text type="secondary" className="text-[10px]">
+                  Franchise
+                </Text>
+              </div>
+              <RightOutlined className="hidden sm:inline text-[8px] text-gray-400" />
+            </div>
+          </div>
+        </Header>
+
+        <Content className="p-8 overflow-y-auto">
           <Row gutter={[24, 24]} className="mb-8">
             <Col xs={24} sm={12} lg={6}>
               <StatCard
@@ -262,13 +319,13 @@ export default function DashboardLayout() {
                 </div>
                 <div className="flex justify-between items-center py-2 border-b border-gray-100">
                   <Text type="secondary">Tasks Rejected</Text>
-                  <Text strong className="text-red-500">
+                  <Text strong className="!text-red-500">
                     12
                   </Text>
                 </div>
                 <div className="flex justify-between items-center pt-2">
                   <Text type="secondary">Modification Requests</Text>
-                  <Text strong className="text-orange-500">
+                  <Text strong className="!text-orange-500">
                     8
                   </Text>
                 </div>
